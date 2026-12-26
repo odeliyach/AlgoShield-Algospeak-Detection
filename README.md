@@ -146,7 +146,7 @@ AlgoShield/
 ### 1. Clone the repository
 ```bash
 git clone https://github.com/odeliyach/AlgoShield-Algospeak-Detection.git
-cd AlgoShield
+cd AlgoShield-Algospeak-Detection
 ```
 
 ### 2. Install dependencies
@@ -161,27 +161,26 @@ pip install -r requirements.txt
 ```
 
 ### 4. Run the balanced sampling pipeline
+The balanced splits are already in `data/exp1/`, so this step is only needed to rebuild them. The script takes no arguments: set `MADOC_DIR` and `OUTPUT_DIR` at the bottom of the file first.
 ```bash
-python scripts/balanced_train_val_ds.py \
-  --madoc_dir data/madoc/ \
-  --output_dir data/balanced/
+python scripts/exp1/balanced_train_val_ds.py
 ```
 
 ### 5. Fine-tune the model
 ```bash
-python scripts/finetune.py \
-  --train_path data/balanced/train.parquet \
-  --val_path data/balanced/val.parquet \
-  --test_path data/madoc/test.parquet \
-  --output_dir models/algoshield-finetuned/
+python scripts/exp1/finetune.py \
+  --train_path data/exp1/train_2x.parquet \
+  --val_path data/exp1/val_2x.parquet \
+  --test_path data/exp1/test_2x.parquet \
+  --writing_params_path models/algoshield-finetuned/
 ```
 
 ### 6. Run qualitative analysis
+Set `OUT_DIR` in the script first, and replace `<step>` with the number of the saved checkpoint.
 ```bash
-python scripts/qualitative_analysis.py \
-  --model_dir models/algoshield-finetuned/checkpoint-best/ \
-  --test_path data/madoc/test.parquet \
-  --output_dir results/
+python scripts/exp1/qualitative_analysis.py \
+  --checkpoint "models/algoshield-finetuned/checkpoint-<step>" \
+  --test_path data/exp1/test_2x.parquet
 ```
 
 ---
@@ -212,10 +211,10 @@ If you use this work, please cite:
 
 If you use the MADOC dataset, please cite the original dataset:
 ```bibtex
-@dataset{fillies_paschke_2024_madoc,
-  author    = {Fillies, Sebastian and Paschke, Adrian},
-  title     = {The MADOC Dataset: Multi-Platform Aggregated Dataset of Online Communities},
-  year      = {2024},
+@dataset{mitrovic_dankulov_2025_madoc,
+  author    = {Mitrovic Dankulov, Marija and Tomašević, Aleksandar and Maletic, Slobodan and Andjelkovic, Miroslav and Vranic, Ana and Cvetkovic, Darja and Stupovski, Boris and Vudragovic, Dusan and Major, Sara and Bogojević, Aleksandar},
+  title     = {MADOC: Multi-Platform Aggregated Dataset of Online Communities},
+  year      = {2025},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.14637314},
   url       = {https://doi.org/10.5281/zenodo.14637314}
